@@ -23,9 +23,11 @@ header{border-bottom:1px solid var(--line)}.nav{min-height:78px;display:flex;ali
 .socials{max-width:560px}.social.discord svg{color:#8994ff}@media(max-width:700px){.socials{max-width:340px}.social.discord{grid-column:1/-1}}
 
 /* FiveMob gameplay carousel */
-.hero .wrap{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(24px,3.5vw,58px);align-items:center;padding-block:65px 58px}
-.hero .copy{width:100%;max-width:none;min-width:0}
-.hero h1{font-size:clamp(48px,5.4vw,94px)}
+.hero .wrap{min-height:0;display:flex;justify-content:center;align-items:center;padding-block:62px 56px}
+.hero .copy{width:100%;max-width:960px;min-width:0;text-align:center}
+.hero .kicker{justify-content:center}.hero .lead{margin-inline:auto}.hero .socials{margin-inline:auto;justify-content:center}
+.hero h1{font-size:clamp(62px,8.2vw,132px)}
+.features .game-carousel{max-width:960px;margin:0 auto 34px}
 .game-carousel{min-width:0;width:100%;align-self:center;position:relative;border:1px solid #353532;background:#101010;box-shadow:0 18px 48px #0005}
 .gc-stage{position:relative;aspect-ratio:16/9;background:#080808;overflow:hidden;touch-action:pan-y;isolation:isolate}
 .gc-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s;pointer-events:none}
@@ -35,7 +37,7 @@ header{border-bottom:1px solid var(--line)}.nav{min-height:78px;display:flex;ali
 .gc-tag:before{content:'';width:6px;height:6px;background:var(--red)}
 .gc-error{position:absolute;inset:0;z-index:3;display:grid;place-content:center;gap:12px;text-align:center;background:#101010de;padding:20px;font-size:13px;color:var(--paper)}
 .gc-error[hidden]{display:none}
-.game-carousel:fullscreen{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;margin:0;border:0;background:#080808}.game-carousel:fullscreen .gc-stage{flex:1;min-height:0;aspect-ratio:auto}.game-carousel:fullscreen .gc-controls{flex:none}
+.game-carousel:fullscreen,.features .game-carousel:fullscreen{display:flex;flex-direction:column;justify-content:center;width:100%;max-width:none;height:100%;margin:0;border:0;background:#080808}.game-carousel:fullscreen .gc-stage{flex:1;min-height:0;aspect-ratio:auto}.game-carousel:fullscreen .gc-controls{flex:none}
 .gc-error button{justify-self:center;border:1px solid var(--red);background:var(--red);color:#101010;padding:9px 14px;font-weight:800;cursor:pointer}
 .gc-controls{padding:0 10px 5px;background:#151513}
 .gc-seek{display:block;width:100%;height:14px;margin:0;accent-color:var(--red);cursor:pointer;touch-action:pan-y}
@@ -53,17 +55,22 @@ header{border-bottom:1px solid var(--line)}.nav{min-height:78px;display:flex;ali
 .gc-dot[aria-current=true]:before{width:23px;background:var(--red)}
 .gc-time{font-size:10px;font-variant-numeric:tabular-nums;color:#aaa;white-space:nowrap;padding-inline:2px}
 .gc-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:1000px){.hero h1{font-size:clamp(40px,5.5vw,70px)}.hero .wrap{gap:25px}}
-@media(max-width:700px){.hero .wrap{display:block;padding:34px 0 0}.hero h1{font-size:clamp(53px,12.1vw,83px)}.game-carousel{width:calc(100% + 36px);margin:20px -18px 0;border-inline:0;border-bottom:0;box-shadow:none}.gc-controls{padding-inline:12px}.gc-tag{left:12px}.gc-btn{width:40px}.gc-time{display:none}}
-@media(max-width:350px){.hero h1{font-size:49px}.game-carousel{width:calc(100% + 28px);margin-inline:-14px}.gc-controls{padding-inline:5px}.gc-btn{width:36px}.gc-dot{width:24px}}
+@media(max-width:1000px){.hero h1{font-size:clamp(62px,9vw,100px)}}
+@media(max-width:700px){.hero .wrap{display:block;padding:34px 0 30px}.hero .copy{text-align:left}.hero .kicker{justify-content:flex-start}.hero .lead,.hero .socials{margin-inline:0}.hero h1{font-size:clamp(53px,12.1vw,83px)}.features .game-carousel{width:100%;margin:0 0 22px;box-shadow:none}.gc-controls{padding-inline:12px}.gc-tag{left:12px}.gc-btn{width:40px}.gc-time{display:none}}
+@media(max-width:350px){.hero h1{font-size:49px}.gc-controls{padding-inline:5px}.gc-btn{width:36px}.gc-dot{width:24px}}
 @media(prefers-reduced-motion:reduce){.gc-slide,.gc-dot:before{transition:none!important}}
 
+@media(max-width:700px){.features .game-carousel:fullscreen{margin:0}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="wordmark" href="#" aria-label="FiveMob, início"><i class="mark" aria-hidden="true"></i><span>FIVE<b>MOB</b></span></a><nav class="links" aria-label="Navegação principal"><a href="#comunicado">Comunicado</a><a href="#projeto">O projeto</a></nav><span class="dev">EM DESENVOLVIMENTO</span></div></header>
 <main>
 <section class="hero" aria-labelledby="hero-title"><div class="wrap"><div class="copy"><div class="kicker">FiveMob / O novo projeto</div><h1 id="hero-title">GTA V NO<span>SEU CELULAR.</span></h1><p class="lead">Um novo mundo para explorar. Estamos desenvolvendo o FiveMob, com multiplayer online, RolePlay e outros modos de jogo.</p><a class="cta" href="#projeto">Conheça o FiveMob <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><div class="socials" aria-label="Redes sociais da comunidade"><a class="social instagram" href="https://www.instagram.com/brl.rp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @brl.rp, abre em nova aba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a><a class="social whatsapp" href="https://chat.whatsapp.com/GcV2vDCVD24EHmZGeqSesw" target="_blank" rel="noopener noreferrer" aria-label="Entrar no grupo do WhatsApp, abre em nova aba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6a9 9 0 0 1-13.4 7.9L3 21l1.5-4.5A9 9 0 1 1 21 11.6Z"/><path d="M8 7.5c-.6-.4-1.7.6-1.6 1.8.3 3.1 3.8 6.6 6.9 7.1 1.2.2 2.5-.8 2.4-1.5 0-.3-2.2-1.7-2.6-1.7-.4 0-.9 1.1-1.3 1-1.5-.5-2.7-1.7-3.2-3.2-.1-.4.9-.8.9-1.2 0-.4-1.2-2.1-1.5-2.3Z" fill="currentColor" stroke="none"/></svg>Grupo WhatsApp</a><a class="social discord" href="https://discord.gg/brasil-real-life-principal-547802284579356673" target="_blank" rel="noopener noreferrer" aria-label="Entrar no Discord Brasil Real Life, abre em nova aba"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.7 5.1a18 18 0 0 0-4.4-1.4l-.6 1.2a16.5 16.5 0 0 0-5.4 0l-.6-1.2a18 18 0 0 0-4.4 1.4C1.5 9.3.7 13.3 1.1 17.2a18 18 0 0 0 5.5 2.8l1.2-2a11 11 0 0 1-1.7-.8l.4-.3a13 13 0 0 0 11 0l.4.3a11 11 0 0 1-1.7.8l1.2 2a18 18 0 0 0 5.5-2.8c.5-4.5-.8-8.4-3.2-12.1ZM8.4 14.8c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm7.2 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></svg>Discord</a></div></div><span class="edition">FIVEMOB / 001</span>
+</div></section>
+<div class="strip"><div class="wrap"><span>Mundo aberto</span><span>RolePlay online</span><span>Mobile</span></div></div>
+<section class="wrap news" id="comunicado" aria-labelledby="notice-title"><div><div class="section-label"><b>01 /</b> Comunicado à comunidade</div><h2 id="notice-title">BRL MOBILE.<br><em>FIM DE UM CICLO.</em></h2></div><div class="body"><p>O projeto <strong>BRL Mobile foi oficialmente descontinuado</strong> e não receberá novas atualizações. Agradecemos a todos que fizeram parte da nossa história.</p><p>Agora, nossos esforços estão voltados para o <strong>FiveMob</strong>. Uma nova etapa, com uma proposta diferente e o mesmo compromisso com a comunidade.</p></div></section>
+<section class="wrap features" id="projeto" aria-labelledby="project-title"><div class="section-label"><b>02 /</b> FiveMob</div><h2 id="project-title">O QUE ESTAMOS<br>DESENVOLVENDO.</h2>
 <section class="game-carousel" id="game-carousel" aria-label="Vídeos de gameplay do FiveMob" aria-roledescription="carrossel">
 <div class="gc-stage"><div class="gc-slide is-active" aria-hidden="false"><video data-src="media/video50.mp4" poster="media/video50.jpg" preload="none" playsinline webkit-playsinline muted aria-label="Gameplay FiveMob 1 de 3"></video></div>
 <div class="gc-slide" aria-hidden="true"><video data-src="media/video52.mp4" poster="media/video52.jpg" preload="none" playsinline webkit-playsinline muted aria-label="Gameplay FiveMob 2 de 3"></video></div>
@@ -80,10 +87,8 @@ header{border-bottom:1px solid var(--line)}.nav{min-height:78px;display:flex;ali
 </div></div>
 <p class="gc-sr" id="gc-status" aria-live="polite">Vídeo 1 de 3</p>
 <noscript><p><a href="media/video50.mp4">Vídeo 1</a> · <a href="media/video52.mp4">Vídeo 2</a> · <a href="media/video48.mp4">Vídeo 3</a></p></noscript>
-</section></div></section>
-<div class="strip"><div class="wrap"><span>Mundo aberto</span><span>RolePlay online</span><span>Mobile</span></div></div>
-<section class="wrap news" id="comunicado" aria-labelledby="notice-title"><div><div class="section-label"><b>01 /</b> Comunicado à comunidade</div><h2 id="notice-title">BRL MOBILE.<br><em>FIM DE UM CICLO.</em></h2></div><div class="body"><p>O projeto <strong>BRL Mobile foi oficialmente descontinuado</strong> e não receberá novas atualizações. Agradecemos a todos que fizeram parte da nossa história.</p><p>Agora, nossos esforços estão voltados para o <strong>FiveMob</strong>. Uma nova etapa, com uma proposta diferente e o mesmo compromisso com a comunidade.</p></div></section>
-<section class="wrap features" id="projeto" aria-labelledby="project-title"><div class="section-label"><b>02 /</b> FiveMob</div><h2 id="project-title">O QUE ESTAMOS<br>DESENVOLVENDO.</h2><div class="feature"><span class="num">01</span><h3>GTA V Mobile</h3><p>Uma experiência de mundo aberto voltada para dispositivos móveis.</p></div><div class="feature"><span class="num">02</span><h3>Online RolePlay</h3><p>Crie seu personagem, construa sua história e interaja com outros jogadores.</p></div><div class="feature"><span class="num">03</span><h3>Outros modos</h3><p>Novas formas de jogar e explorar o mundo, além do RolePlay.</p></div></section>
+</section>
+<div class="feature"><span class="num">01</span><h3>GTA V Mobile</h3><p>Uma experiência de mundo aberto voltada para dispositivos móveis.</p></div><div class="feature"><span class="num">02</span><h3>Online RolePlay</h3><p>Crie seu personagem, construa sua história e interaja com outros jogadores.</p></div><div class="feature"><span class="num">03</span><h3>Outros modos</h3><p>Novas formas de jogar e explorar o mundo, além do RolePlay.</p></div></section>
 </main>
 <footer><div class="wrap end"><a class="wordmark" href="#" aria-label="FiveMob, voltar ao início"><i class="mark" aria-hidden="true"></i><span>FIVE<b>MOB</b></span></a><p>Projeto independente, sem vínculo oficial com a Rockstar Games. Em desenvolvimento, sem data de lançamento anunciada.</p></div></footer>
 <script>
